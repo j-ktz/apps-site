@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Apps by John Katez</title>
+<title>Page not found | Couch Co-Op Studios</title>
 <meta name="description" content="That page doesn't exist. Find the app you were looking for.">
 <meta name="theme-color" content="#0C0B12">
 <meta name="robots" content="noindex">
@@ -12,6 +12,8 @@
   (function () {
     var match = location.pathname.match(/^\/join\/([A-Za-z0-9-]+)\/?$/);
     if (match) location.replace('/join/?code=' + encodeURIComponent(match[1]));
+    // Everything else lives on couchcoopstudios.com now. TankLog's pages are still served here.
+    else if (!/^\/(tanklog|join)(\/|$)/.test(location.pathname)) location.replace('https://couchcoopstudios.com' + location.pathname + location.search + location.hash);
   })();
 </script>
 <link rel="icon" href="/mackro/img/icon.png">
